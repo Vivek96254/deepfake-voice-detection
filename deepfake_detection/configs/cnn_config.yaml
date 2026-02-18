@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────────────────────
+# CNN Configuration — Mel Spectrogram CNN
+# ─────────────────────────────────────────────────────────────
+
+model_name: "cnn_melspec"
+
+# Audio pre-processing
+audio:
+  sample_rate: 16000
+  max_duration: 4.0
+
+# Mel spectrogram parameters
+mel:
+  n_mels: 128
+  n_fft: 1024
+  hop_length: 256
+  f_min: 0
+  f_max: 8000
+  normalize: true             # per-sample mean/std normalisation
+
+# Model architecture
+architecture:
+  conv_channels: [32, 64, 128, 256]
+  dropout: 0.3
+  spatial_dropout: 0.1        # Dropout2d between conv blocks
+
+# Training hyperparameters
+training:
+  optimizer: "adam"
+  learning_rate: 0.0001
+  weight_decay: 1.0e-4
+  batch_size: 32
+  epochs: 40
+  scheduler: "cosine"        # "cosine" | "step" | "none"
+  scheduler_t_max: 40
+  early_stopping_patience: 8
+  use_fp16: false             # mixed precision for CNN
+
+# Data loading
+dataloader:
+  num_workers: 4
+  pin_memory: true
+
+# Reproducibility
+seed: 42
+
+# Paths
+paths:
+  model_save: "results/cnn_melspec_model.pt"
+  results_json: "results/cnn_melspec_results.json"
+  plot_dir: "results/plots"

@@ -1,0 +1,29 @@
+# Core ML / DL
+torch~=2.2.0
+torchaudio~=2.2.0
+transformers~=4.37.0
+accelerate~=0.26.0
+
+# Classical ML
+scikit-learn~=1.4.0
+joblib~=1.3.0
+
+# Audio
+librosa~=0.10.1
+soundfile~=0.12.1
+
+# Data / Config / Numerics
+numpy~=1.26.0
+pandas~=2.1.0
+pyyaml~=6.0.1
+scipy~=1.12.0
+
+# Visualization
+matplotlib~=3.8.0
+seaborn~=0.13.0
+
+# Dataset access
+kagglehub~=0.2.0
+
+# Progress / Logging
+tqdm~=4.66.0

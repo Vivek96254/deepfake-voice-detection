@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────────────────────
+# Wav2Vec2 Configuration — Self-Supervised Fine-Tuning
+# ─────────────────────────────────────────────────────────────
+
+model_name: "wav2vec2_finetune"
+
+# Pre-trained backbone
+backbone:
+  name: "facebook/wav2vec2-base"
+  freeze_feature_extractor: true    # freeze CNN feature encoder
+  freeze_transformer_layers: 0      # 0 = none frozen; N = freeze first N
+
+# Audio pre-processing
+audio:
+  sample_rate: 16000
+  max_duration: 4.0
+
+# Classification head
+head:
+  hidden_size: 256
+  dropout: 0.1
+
+# Training hyperparameters
+training:
+  optimizer: "adamw"
+  learning_rate: 1.0e-5
+  weight_decay: 1.0e-2
+  batch_size: 8
+  epochs: 15
+  scheduler: "linear_warmup"
+  warmup_ratio: 0.1
+  early_stopping_patience: 5
+  gradient_clip: 1.0
+  gradient_accumulation_steps: 4
+  llrd_decay: 0.95              # layer-wise learning rate decay factor
+
+# Data loading
+dataloader:
+  num_workers: 2
+  pin_memory: true
+
+# Mixed precision
+use_fp16: true
+
+# Reproducibility
+seed: 42
+
+# Paths
+paths:
+  model_save: "results/wav2vec2_model.pt"
+  results_json: "results/wav2vec2_results.json"
+  plot_dir: "results/plots"

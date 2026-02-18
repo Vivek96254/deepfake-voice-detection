@@ -1,0 +1,42 @@
+# ─────────────────────────────────────────────────────────────
+# SVM Configuration — MFCC + RBF SVM Baseline
+# ─────────────────────────────────────────────────────────────
+
+model_name: "mfcc_svm"
+
+# Audio pre-processing
+audio:
+  sample_rate: 16000
+  max_duration: 4.0          # seconds (pad/truncate)
+  n_mfcc: 40
+
+# MFCC feature extraction parameters (explicit for reproducibility)
+mfcc:
+  n_fft: 2048
+  hop_length: 512
+  n_mels: 128
+  use_delta: true
+  use_delta_delta: true
+
+# Feature pooling strategy: "mean_var" | "mean"
+feature_pooling: "mean_var"
+
+# SVM hyperparameters
+svm:
+  kernel: "rbf"
+  C: 1.0
+  gamma: "scale"
+  probability: true           # needed for ROC-AUC / EER
+  class_weight: "balanced"    # compensate ~1:9 bonafide:spoof ratio
+  grid_search: true           # tune C & gamma on dev set
+  grid_search_C: [0.1, 1.0, 10.0]
+  grid_search_gamma: ["scale", "auto"]
+
+# Reproducibility
+seed: 42
+
+# Paths (relative to project root)
+paths:
+  model_save: "results/mfcc_svm_model.joblib"
+  results_json: "results/mfcc_svm_results.json"
+  plot_dir: "results/plots"
