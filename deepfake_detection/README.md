@@ -89,6 +89,7 @@ deepfake_detection/
 │   └── plots/                  # Auto-created — all PNG figures
 │
 ├── main.py                     # Master orchestrator — runs all 3 models
+├── full_pipeline.ipynb         # Single notebook with entire project (all code + configs)
 └── requirements.txt            # Pinned with compatible-release (~=) versions
 ```
 
@@ -119,6 +120,19 @@ All versions are pinned with compatible-release operators (`~=`) in `requirement
 
 ## Usage
 
+### Option 1: Jupyter Notebook (all-in-one)
+
+A single notebook **`full_pipeline.ipynb`** contains the entire project: data loading, all three models, training, evaluation, and visualization. No need to run separate scripts — just run the cells in order.
+
+1. Open `deepfake_detection/full_pipeline.ipynb` in Jupyter or VS Code.
+2. In the first code cell, set `KAGGLE_PATH` to your ASVspoof 2019 dataset path (or leave `None` to auto-download via `kagglehub`).
+3. Run all cells from top to bottom. The last cell runs all three models (SVM, CNN, Wav2Vec2) and writes results to `results/`.
+4. To run only specific models, set `MODELS_TO_RUN = ["svm", "cnn"]` or `["wav2vec"]` in the final cell before running it.
+
+Run the notebook from the `deepfake_detection/` directory (or from the repo root; the notebook will detect it).
+
+### Option 2: Command line (main.py)
+
 ### Run All Three Models
 
 ```bash
@@ -127,6 +141,10 @@ python main.py --kaggle_path /path/to/asvpoof-2019-dataset
 ```
 
 ### Run Selectively
+
+**Notebook:** In `full_pipeline.ipynb`, set `MODELS_TO_RUN = ["svm", "cnn"]` or `["wav2vec"]` in the last cell.
+
+**CLI:**
 
 ```bash
 # Only SVM and CNN
